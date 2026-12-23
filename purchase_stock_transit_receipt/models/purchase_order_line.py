@@ -21,21 +21,10 @@ class PurchaseOrderLine(models.Model):
 
     def _get_po_line_moves(self):
         moves = super()._get_po_line_moves()
-        transit_locations = self.env[
-            "stock.warehouse"
-        ]._get_incoming_transit_locations()
-        transit_moves = moves.filtered(
-            lambda move: move.location_id in transit_locations
-            or move.location_dest_id in transit_locations
-        )
+        transit_moves = moves._get_incoming_transit_moves()
         if not transit_moves:
             return moves
-        physical_moves = transit_moves.move_dest_ids.filtered(
-            lambda move: not move.origin_returned_move_id
-            and move.location_id in transit_locations
-        )
-        returns = physical_moves.returned_move_ids
-        physical_moves |= returns | returns.returned_move_ids
+        physical_moves = transit_moves._get_physical_receipt_moves()
         if self.env.context.get("accrual_entry_date"):
             physical_moves = physical_moves.filtered(
                 lambda move: fields.Date.context_today(move, move.date)

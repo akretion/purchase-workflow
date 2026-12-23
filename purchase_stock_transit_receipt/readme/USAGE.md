@@ -27,3 +27,10 @@ The received quantity of the purchase changes only when the goods leave
 the Incoming transit into the warehouse: it stays at 0 while the goods
 are in transit, and returning the usual reception to the Incoming
 transit decreases it.
+
+On a purchase going through the Incoming transit, the *Transit* smart
+button opens the Transit receipts and the *Receipt* smart button opens
+the usual receptions. The *Receipt* and *Receive Products* buttons
+appear once a Transit receipt is done, and *Receive Products* stays
+visible until the usual receptions are done. The receipt status and the
+arrival date follow the usual receptions too.

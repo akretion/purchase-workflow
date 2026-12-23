@@ -117,3 +117,25 @@ class TestDropship(BaseCommon):
         )
         self.assertEqual(dropship_purchase.picking_type_id, self.dropship_type)
         self.assertEqual(dropship_purchase.order_line.product_id, self.product)
+
+    def test_receipt_button_opens_physical_receipt(self):
+        purchase = self.env["purchase.order"].create(
+            {
+                "partner_id": self.supplier.id,
+                "picking_type_id": self.warehouse.transit_in_type_id.id,
+                "order_line": [
+                    Command.create({"product_id": self.product.id, "product_qty": 1})
+                ],
+            }
+        )
+        purchase.button_confirm()
+        transit_receipt = purchase.picking_ids
+        transit_receipt.move_ids.picked = True
+        transit_receipt._action_done()
+        physical_receipt = transit_receipt.move_ids.move_dest_ids.picking_id
+        self.assertEqual(purchase.action_view_picking()["res_id"], physical_receipt.id)
+        self.assertEqual(
+            purchase.action_view_transit_picking()["res_id"], transit_receipt.id
+        )
+        self.assertEqual(purchase.incoming_picking_count, 1)
+        self.assertEqual(purchase.dropship_picking_count, 0)
