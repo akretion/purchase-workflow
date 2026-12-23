@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+    Copyright 2026 Akretion
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+-->
+<odoo>
+    <record id="purchase_order_view_form" model="ir.ui.view">
+        <field name="model">purchase.order</field>
+        <field
+            name="inherit_id"
+            ref="purchase_stock.purchase_order_view_form_inherit"
+        />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//div[hasclass('oe_button_box')]/button[@name='action_view_picking']"
+                position="before"
+            >
+                <button
+                    type="object"
+                    name="action_view_transit_picking"
+                    class="oe_stat_button"
+                    invisible="transit_picking_count == 0"
+                    groups="stock.group_stock_user"
+                >
+                    <i
+                        class="fa fa-fw fa-truck o_button_icon text-warning"
+                        title="Transit"
+                    />
+                    <field
+                        name="transit_picking_count"
+                        widget="statinfo"
+                        string="Transit"
+                    />
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

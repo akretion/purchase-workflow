@@ -57,6 +57,26 @@ class StockMove(models.Model):
             and physical_move.location_id in transit_locations
         )
 
+    def _get_incoming_transit_moves(self):
+        transit_locations = self.env[
+            "stock.warehouse"
+        ]._get_incoming_transit_locations()
+        return self.filtered(
+            lambda move: move.location_id in transit_locations
+            or move.location_dest_id in transit_locations
+        )
+
+    def _get_physical_receipt_moves(self):
+        transit_locations = self.env[
+            "stock.warehouse"
+        ]._get_incoming_transit_locations()
+        physical_moves = self.move_dest_ids.filtered(
+            lambda move: not move.origin_returned_move_id
+            and move.location_id in transit_locations
+        )
+        returns = physical_moves.returned_move_ids
+        return physical_moves | returns | returns.returned_move_ids
+
     def _get_open_transit_move_dests(self):
         return self.transit_move_dest_ids.filtered(
             lambda move: move.state not in ("done", "cancel")

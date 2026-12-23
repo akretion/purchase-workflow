@@ -431,6 +431,12 @@ extend <tt class="docutils literal">stock.picking.type._is_dropship()</tt>.</p>
 the Incoming transit into the warehouse: it stays at 0 while the goods
 are in transit, and returning the usual reception to the Incoming
 transit decreases it.</p>
+<p>On a purchase going through the Incoming transit, the <em>Transit</em> smart
+button opens the Transit receipts and the <em>Receipt</em> smart button opens
+the usual receptions. The <em>Receipt</em> and <em>Receive Products</em> buttons
+appear once a Transit receipt is done, and <em>Receive Products</em> stays
+visible until the usual receptions are done. The receipt status and the
+arrival date follow the usual receptions too.</p>
 </div>
 <div class="section" id="known-issues-roadmap">
 <h1><a class="toc-backref" href="#toc-entry-3">Known issues / Roadmap</a></h1>
